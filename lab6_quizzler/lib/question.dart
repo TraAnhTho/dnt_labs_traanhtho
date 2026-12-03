@@ -1,6 +1,6 @@
 class Question {
-  String questionText;
-  bool questionAnswer;
+  final String questionText;
+  final bool questionAnswer;
 
-  Question(this.questionText, this.questionAnswer);
+  const Question(this.questionText, this.questionAnswer);
 }

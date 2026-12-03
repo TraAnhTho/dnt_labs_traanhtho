@@ -1,37 +1,32 @@
 import 'question.dart';
 
 class QuizBrain {
-  int _questionNumber = 0;
-
-  final List<Question> _questionBank = [
-    Question('The sky is blue.', true),
-    Question('Cats can fly.', false),
-    Question('Flutter is developed by Google.', true),
-    Question('2 + 2 = 5', false),
-    Question('The earth is round.', true),
+  static const _questions = [
+    Question('Khi trời quang đãng, bầu trời thường có màu xanh.', true),
+    Question('Mèo có thể bay.', false),
+    Question('Flutter được phát triển bởi Google.', true),
+    Question('2 + 2 = 5.', false),
+    Question('Trái Đất có dạng gần hình cầu.', true),
   ];
 
-  String getQuestionText() {
-    return _questionBank[_questionNumber].questionText;
-  }
+  final _results = <bool>[];
 
-  bool getCorrectAnswer() {
-    return _questionBank[_questionNumber].questionAnswer;
-  }
+  int get totalQuestions => _questions.length;
+  int get answeredCount => _results.length;
+  int get correctCount => _results.where((isCorrect) => isCorrect).length;
+  bool? get lastResult => _results.isEmpty ? null : _results.last;
 
-  void nextQuestion() {
-    if (_questionNumber < _questionBank.length - 1) {
-      _questionNumber++;
+  Question? get currentQuestion =>
+      answeredCount == totalQuestions ? null : _questions[answeredCount];
+
+  bool? resultAt(int index) => index < answeredCount ? _results[index] : null;
+
+  void answer(bool choice) {
+    final question = currentQuestion;
+    if (question != null) {
+      _results.add(choice == question.questionAnswer);
     }
   }
 
-  bool isFinished() {
-    return _questionNumber >= _questionBank.length - 1;
-  }
-
-  void reset() {
-    _questionNumber = 0;
-  }
+  void reset() => _results.clear();
 }
-
-QuizBrain quizBrain = QuizBrain();
