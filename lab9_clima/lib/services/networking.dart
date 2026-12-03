@@ -1,26 +1,44 @@
-// lib/services/networking.dart
+import 'dart:async';
 import 'dart:convert';
+
 import 'package:http/http.dart' as http;
 
+class WeatherFailure implements Exception {
+  const WeatherFailure(this.message);
+
+  final String message;
+}
+
 class NetworkHelper {
-  final String url;
+  NetworkHelper({http.Client? client}) : _client = client ?? http.Client();
 
-  NetworkHelper(this.url);
+  final http.Client _client;
 
-  Future<dynamic> getData() async {
+  Future<Map<String, dynamic>> getJson(Uri uri) async {
     try {
-      final response = await http.get(Uri.parse(url));
-
-      if (response.statusCode == 200) {
-        return jsonDecode(response.body);
-      } else {
-        print('❌ Failed to load data. Status code: ${response.statusCode}');
-        print('🔎 Response body: ${response.body}');
-        return null;
+      final response = await _client
+          .get(uri)
+          .timeout(const Duration(seconds: 12));
+      if (response.statusCode != 200) {
+        throw const WeatherFailure(
+          'Máy chủ thời tiết chưa phản hồi đúng. Hãy thử lại.',
+        );
       }
-    } catch (e) {
-      print('❌ Exception when calling API: $e');
-      return null;
+      final data = jsonDecode(utf8.decode(response.bodyBytes));
+      if (data is! Map<String, dynamic>) {
+        throw const FormatException();
+      }
+      return data;
+    } on TimeoutException {
+      throw const WeatherFailure('Kết nối quá chậm. Hãy thử lại.');
+    } on http.ClientException {
+      throw const WeatherFailure('Không kết nối được. Hãy kiểm tra Internet.');
+    } on FormatException {
+      throw const WeatherFailure(
+        'Dữ liệu thời tiết không đọc được. Hãy thử lại.',
+      );
     }
   }
+
+  void close() => _client.close();
 }
