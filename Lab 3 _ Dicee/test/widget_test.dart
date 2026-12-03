@@ -1,30 +1,37 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
 import 'package:lab3_dicee/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const DiceApp());
+  testWidgets('The roll button and both dice update the results',
+      (tester) async {
+    final expected = Random(42);
+    await tester.pumpWidget(MaterialApp(home: DicePage(random: Random(42))));
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    Finder die(int position, int value) =>
+        find.bySemanticsLabel('Viên $position có $value chấm');
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    expect(die(1, 1), findsOneWidget);
+    expect(die(2, 1), findsOneWidget);
+    expect(find.text('2'), findsOneWidget);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    var first = 1;
+    var second = 1;
+
+    Future<void> rollAndCheck(Finder trigger) async {
+      await tester.tap(trigger);
+      await tester.pumpAndSettle();
+      first = expected.nextInt(6) + 1;
+      second = expected.nextInt(6) + 1;
+      expect(die(1, first), findsOneWidget);
+      expect(die(2, second), findsOneWidget);
+      expect(find.text('${first + second}'), findsOneWidget);
+    }
+
+    await rollAndCheck(find.widgetWithText(FilledButton, 'Gieo xúc xắc'));
+    await rollAndCheck(die(1, first));
+    await rollAndCheck(die(2, second));
   });
 }
