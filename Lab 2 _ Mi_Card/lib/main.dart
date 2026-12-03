@@ -1,98 +1,132 @@
 import 'package:flutter/material.dart';
 
-void main() {
-  runApp(const MyApp());
-}
+const _plum = Color(0xFF37223A);
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+void main() => runApp(const MiCardApp());
+
+class MiCardApp extends StatelessWidget {
+  const MiCardApp({super.key});
 
   @override
   Widget build(BuildContext context) {
+    const paper = Color(0xFFF9F2E8);
+
     return MaterialApp(
+      title: 'MiCard',
       debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: _plum),
+        scaffoldBackgroundColor: paper,
+      ),
       home: Scaffold(
-        backgroundColor: const Color.fromARGB(255, 202, 206, 85),
+        appBar: AppBar(
+          backgroundColor: paper,
+          foregroundColor: _plum,
+          title: const Text('MiCard'),
+        ),
         body: SafeArea(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              const CircleAvatar(
-                radius: 70.0,
-                backgroundImage: AssetImage('images/avatar.png'),
-              ),
-
-              const Text(
-                'Hồ Thị Hồng Nhung',
-                style: TextStyle(
-                  fontFamily: 'Pacifico',
-                  fontSize: 40.0,
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-
-              const Text(
-                'Student',
-                style: TextStyle(
-                  fontFamily: 'Source Sans Pro',
-                  color: Color.fromARGB(255, 2, 104, 94),
-                  fontSize: 22.0,
-                  letterSpacing: 2.5,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-
-              const SizedBox(
-                height: 20.0,
-                width: 150.0,
-                child: Divider(color: Colors.teal),
-              ),
-
-              Card(
-                margin: const EdgeInsets.symmetric(
-                  vertical: 10.0,
-                  horizontal: 25.0,
-                ),
-                child: const ListTile(
-                  leading: Icon(
-                    Icons.phone,
-                    color: Color.fromARGB(255, 2, 104, 94),
-                  ),
-                  title: Text(
-                    '+84 935126931',
-                    style: TextStyle(
-                      color: Color.fromARGB(255, 2, 104, 94),
-                      fontFamily: 'Source Sans Pro',
-                      fontSize: 20.0,
+          top: false,
+          child: LayoutBuilder(
+            builder: (context, constraints) => SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: Center(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 24),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 420),
+                      child: const _ProfileCard(),
                     ),
                   ),
                 ),
               ),
-
-              Card(
-                margin: const EdgeInsets.symmetric(
-                  vertical: 10.0,
-                  horizontal: 25.0,
-                ),
-                child: const ListTile(
-                  leading: Icon(
-                    Icons.email,
-                    color: Color.fromARGB(255, 2, 104, 94),
-                  ),
-                  title: Text(
-                    'hongnhung@gmail.com',
-                    style: TextStyle(
-                      color: Color.fromARGB(255, 2, 104, 94),
-                      fontSize: 20.0,
-                      fontFamily: 'Source Sans Pro',
-                    ),
-                  ),
-                ),
-              ),
-            ],
+            ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _ProfileCard extends StatelessWidget {
+  const _ProfileCard();
+
+  @override
+  Widget build(BuildContext context) {
+    const peach = Color(0xFFFFCB9A);
+    const ink = Color(0xFF29172B);
+
+    return Card(
+      margin: EdgeInsets.zero,
+      elevation: 0,
+      color: Colors.white,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const ColoredBox(
+            color: _plum,
+            child: Padding(
+              padding: EdgeInsets.all(26),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ExcludeSemantics(
+                    child: CircleAvatar(
+                      radius: 34,
+                      backgroundColor: peach,
+                      foregroundColor: ink,
+                      child: Text(
+                        'AT',
+                        style: TextStyle(
+                          fontSize: 23,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 24),
+                  Text(
+                    'Trà Anh Thơ',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 34,
+                      fontWeight: FontWeight.w700,
+                      height: 1.1,
+                    ),
+                  ),
+                  SizedBox(height: 8),
+                  Text(
+                    'Sinh viên',
+                    style: TextStyle(color: peach, fontSize: 16),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 10),
+            child: Column(
+              children: [
+                ListTile(
+                  contentPadding: EdgeInsets.symmetric(horizontal: 24),
+                  leading: Icon(Icons.school_outlined, color: _plum),
+                  title: Text('Học phần'),
+                  subtitle: Text('Phát triển ứng dụng di động đa nền tảng'),
+                ),
+                Divider(height: 1, indent: 24, endIndent: 24),
+                ListTile(
+                  contentPadding: EdgeInsets.symmetric(horizontal: 24),
+                  leading: Icon(Icons.code_rounded, color: _plum),
+                  title: Text('GitHub'),
+                  subtitle: Text('github.com/TraAnhTho'),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
