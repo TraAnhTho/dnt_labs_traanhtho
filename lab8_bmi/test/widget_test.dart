@@ -1,30 +1,46 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
+import 'package:lab8_bmi/bmi_result.dart';
 import 'package:lab8_bmi/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const BMICalculator());
+  test('BMI categories use the unrounded value at each boundary', () {
+    BmiResult at(double weightKg) =>
+        BmiResult.calculate(heightCm: 100, weightKg: weightKg)!;
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(at(18.49).category, BmiCategory.underweight);
+    expect(at(18.5).category, BmiCategory.healthyWeight);
+    expect(at(24.99).category, BmiCategory.healthyWeight);
+    expect(at(24.99).displayValue, '< 25,0');
+    expect(at(25).category, BmiCategory.overweight);
+    expect(at(29.99).category, BmiCategory.overweight);
+    expect(at(30).category, BmiCategory.obesity);
+    expect(BmiResult.calculate(heightCm: 0, weightKg: 60), isNull);
   });
+
+  testWidgets(
+    'BMI form validates input and lets the user edit the measurements',
+    (tester) async {
+      await tester.pumpWidget(const BMICalculator());
+      final height = find.byType(TextFormField).first;
+      final weight = find.byType(TextFormField).last;
+
+      await tester.enterText(height, '0');
+      await tester.tap(find.text('Tính BMI'));
+      await tester.pumpAndSettle();
+      expect(find.text('Nhập số lớn hơn 0.'), findsOneWidget);
+
+      await tester.enterText(height, '170');
+      await tester.enterText(weight, '70,0');
+      await tester.tap(find.text('Tính BMI'));
+      await tester.pumpAndSettle();
+      expect(find.text('24,2'), findsOneWidget);
+      expect(find.text('Trong khoảng khỏe mạnh'), findsOneWidget);
+
+      await tester.tap(find.text('Chỉnh số đo'));
+      await tester.pumpAndSettle();
+      expect(tester.widget<TextFormField>(height).controller?.text, '170');
+      expect(tester.widget<TextFormField>(weight).controller?.text, '70,0');
+    },
+  );
 }
