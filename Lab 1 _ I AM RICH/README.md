@@ -1,50 +1,14 @@
-# Welcome to your Expo app 👋
+# Lab 1 – I Am Rich
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Ứng dụng React Native và Expo hiển thị tiêu đề `I Am Rich` cùng hình viên đá quý xanh. Màn hình chính nằm trong `app/index.tsx`. Ảnh được đóng gói cùng ứng dụng trong `assets/images/teal-gem.png`.
 
-## Get started
+## Chạy trên Android
 
-1. Install dependencies
+Mở máy ảo từ Device Manager trong Android Studio. Trong thư mục Lab 1, cài thư viện rồi chạy ứng dụng.
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```powershell
+npm.cmd ci
+npm.cmd run android -- --localhost
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Lab này dùng Expo SDK 54. Máy ảo cần bản [Expo Go tương thích](https://expo.dev/go?platform=android&sdkVersion=54).
