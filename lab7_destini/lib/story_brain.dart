@@ -1,75 +1,60 @@
 import 'story.dart';
 
 class StoryBrain {
-  List<Story> _storyData = [
-    Story(
-        storyTitle:
-        'Your car has blown a tire on a winding road in the middle of nowhere with no cell phone reception. You decide to hitchhike. A rusty pickup truck rumbles to a stop next to you. A man with a wide brimmed hat with soulless eyes opens the passenger door for you and asks: "Need a ride, boy?".',
-        choice1: 'I\'ll hop in. Thanks for the help!',
-        choice2: 'Better ask him if he\'s a murderer first.'),
-    Story(
-        storyTitle: 'He nods slowly, unphased by the question.',
-        choice1: 'At least he\'s honest. I\'ll climb in.',
-        choice2: 'Wait, I know how to change a tire.'),
-    Story(
-        storyTitle:
-        'As you begin to drive, the stranger starts talking about his relationship with his mother. He gets angrier and angrier by the minute. He asks you to open the glovebox. Inside you find a bloody knife, two severed fingers, and a cassette tape of Elton John. He reaches for the glove box.',
-        choice1: 'I love Elton John! Hand him the cassette tape.',
-        choice2: 'It\'s him or me! You take the knife and stab him.'),
-    Story(
-        storyTitle:
-        'What? Such a cop out! Did you know traffic accidents are the second leading cause of accidental death for most adult age groups?',
-        choice1: 'Restart',
-        choice2: ''),
-    Story(
-        storyTitle:
-        'As you smash through the guardrail and careen towards the jagged rocks below you reflect on the dubious wisdom of stabbing someone while they are driving a car you are in.',
-        choice1: 'Restart',
-        choice2: ''),
-    Story(
-        storyTitle:
-        'You bond with the murderer while crooning verses of "Can you feel the love tonight". He drops you off at the next town. Before you go he asks you if you know any good places to dump bodies. You reply: "Try the pier".',
-        choice1: 'Restart',
-        choice2: '')
-  ];
+  static const _stories = {
+    Scene.station: Story(
+      title: 'Chiếc hộp trên ghế gỗ',
+      text:
+          'Chuyến tàu cuối sắp rời ga. Trên ghế gỗ, bạn thấy một chiếc hộp có buộc thẻ tên. Bên kia sân ga, nhân viên đang dọn quầy trực.',
+      choices: [
+        StoryChoice('Mang hộp đến quầy trực', Scene.desk),
+        StoryChoice('Xem kỹ tấm thẻ', Scene.platform),
+      ],
+    ),
+    Scene.desk: Story(
+      title: 'Quầy trực sắp đóng',
+      text:
+          'Nhân viên xem tấm thẻ và nhớ có người hỏi về chiếc hộp. Người đó có lẽ còn ở sân ga số 2. Bạn vẫn còn ít phút trước giờ tàu chạy.',
+      choices: [
+        StoryChoice('Mang hộp ra sân ga số 2', Scene.platform),
+        StoryChoice('Nhờ nhân viên giữ hộp', Scene.keptAtDesk),
+      ],
+    ),
+    Scene.platform: Story(
+      title: 'Người chờ dưới đèn ga',
+      text:
+          'Mặt sau tấm thẻ ghi “Sân ga số 2”. Ở đó, một người đang tìm chiếc hộp có hình chim én khắc dưới nắp. Bạn nhìn xuống và thấy đúng dấu khắc ấy.',
+      choices: [
+        StoryChoice('Đối chiếu tên rồi trao hộp', Scene.reunited),
+        StoryChoice('Gửi hộp vào tủ đồ thất lạc', Scene.lostAndFound),
+      ],
+    ),
+    Scene.keptAtDesk: Story(
+      title: 'Lời nhắn ở quầy trực',
+      text:
+          'Nhân viên cất hộp và gọi số điện thoại ghi trên thẻ. Khi tàu rời ga, bạn nhìn qua cửa sổ và thấy chủ nhân chiếc hộp vừa đến quầy.',
+    ),
+    Scene.reunited: Story(
+      title: 'Chiếc hộp về đúng người',
+      text:
+          'Tên trên thẻ trùng khớp. Người ấy mở hộp, mỉm cười khi thấy chiếc đồng hồ của cha vẫn nằm bên trong. Bạn kịp lên tàu trước khi cửa đóng.',
+    ),
+    Scene.lostAndFound: Story(
+      title: 'Chìa khóa tủ đồ thất lạc',
+      text:
+          'Bạn gửi hộp vào tủ đồ thất lạc và đưa người đang tìm hộp phiếu nhận. Họ có thể quay lại cùng giấy tờ vào sáng mai, còn bạn lên chuyến tàu cuối.',
+    ),
+  };
 
-  int _storyNumber = 0;
+  Scene _scene = Scene.station;
 
-  String getStory() {
-    return _storyData[_storyNumber].storyTitle;
-  }
+  Story get current => _stories[_scene]!;
 
-  String getChoice1() {
-    return _storyData[_storyNumber].choice1;
-  }
-
-  String getChoice2() {
-    return _storyData[_storyNumber].choice2;
-  }
-
-  void nextStory(int choiceNumber) {
-    if (choiceNumber == 1 && _storyNumber == 0) {
-      _storyNumber = 2;
-    } else if (choiceNumber == 2 && _storyNumber == 0) {
-      _storyNumber = 1;
-    } else if (choiceNumber == 1 && _storyNumber == 1) {
-      _storyNumber = 2;
-    } else if (choiceNumber == 2 && _storyNumber == 1) {
-      _storyNumber = 3;
-    } else if (choiceNumber == 1 && _storyNumber == 2) {
-      _storyNumber = 5;
-    } else if (choiceNumber == 2 && _storyNumber == 2) {
-      _storyNumber = 4;
-    } else if (_storyNumber == 3 || _storyNumber == 4 || _storyNumber == 5) {
-      restart();
+  void choose(StoryChoice choice) {
+    if (current.choices.contains(choice)) {
+      _scene = choice.destination;
     }
   }
 
-  void restart() {
-    _storyNumber = 0;
-  }
-
-  bool buttonShouldBeVisible() {
-    return _storyNumber < 3;
-  }
+  void restart() => _scene = Scene.station;
 }
