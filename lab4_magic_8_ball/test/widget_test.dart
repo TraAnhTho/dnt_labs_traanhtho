@@ -1,30 +1,36 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
 import 'package:lab4_magic_8_ball/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    //////// await tester.pumpWidget(const MyApp());
+  testWidgets('The ball reveals a different answer after each tap', (
+    tester,
+  ) async {
+    await tester.pumpWidget(MagicBallApp(random: Random(8)));
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    const answers = [
+      'Có.',
+      'Không.',
+      'Hãy hỏi lại sau.',
+      'Chắc chắn là có.',
+      'Mình không biết.',
+    ];
+    final ball = find.bySemanticsLabel('Hỏi quả cầu');
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    expect(find.text('Chưa có câu trả lời'), findsOneWidget);
+    expect(ball, findsOneWidget);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    String? previous;
+    for (var tap = 0; tap < 5; tap++) {
+      await tester.tap(ball);
+      await tester.pumpAndSettle();
+      final visible = answers.where(
+        (answer) => find.text(answer).evaluate().isNotEmpty,
+      );
+      expect(visible, hasLength(1));
+      expect(visible.single, isNot(previous));
+      previous = visible.single;
+    }
   });
 }
