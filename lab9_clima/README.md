@@ -1,16 +1,16 @@
-# lab9_clima
+# Lab 9 – Clima
 
-A new Flutter project.
+Clima hiển thị thời tiết hiện tại tại Hà Nội khi mở ứng dụng. Bạn có thể tìm thành phố hoặc chọn **Dùng vị trí hiện tại** để xem thời tiết gần mình. Ứng dụng chỉ yêu cầu quyền vị trí khi bạn chọn chức năng này.
 
-## Getting Started
+## Chạy trên Android
 
-This project is a starting point for a Flutter application.
+Mở máy ảo trong Android Studio, rồi chạy từ thư mục Lab 9. Hai biến đầu tạm bỏ bước chuẩn bị Windows và Linux trong Terminal này nếu máy chưa hỗ trợ liên kết tượng trưng cho plugin.
 
-A few resources to get you started if this is your first Flutter project:
+```powershell
+$env:FLUTTER_WINDOWS = 'false'
+$env:FLUTTER_LINUX = 'false'
+flutter pub get
+flutter run --no-pub -d emulator-5554
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Dữ liệu thời tiết và tìm kiếm thành phố đến từ [Open-Meteo](https://open-meteo.com/). Ứng dụng bài lab dùng API công khai của Open-Meteo cho mục đích học tập.
