@@ -1,30 +1,29 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
 import 'package:lab5_xylophone/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const XylophoneApp());
+  testWidgets('Each key plays its own audio asset', (tester) async {
+    final played = <String>[];
+    await tester.pumpWidget(
+      XylophoneApp(onPlayNote: (asset) async => played.add(asset)),
+    );
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    const labels = ['Đô', 'Rê', 'Mi', 'Fa', 'Sol', 'La', 'Si'];
+    for (final label in labels) {
+      final key = find.text(label);
+      await tester.ensureVisible(key);
+      await tester.tap(key);
+      await tester.pumpAndSettle();
+    }
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    expect(played, [
+      for (var index = 1; index <= labels.length; index++)
+        'sounds/note$index.wav',
+    ]);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    await tester.tap(find.text('Si'));
+    await tester.pumpAndSettle();
+    expect(played.last, 'sounds/note7.wav');
+    expect(played, hasLength(8));
   });
 }
